@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { image, site } from '../lib/content';
+import Icon from './Icon.astro';
+const buttons = site.links.filter((l) => !l.icon);
+const icons = site.links.filter((l) => l.icon);
+---
+<div class="profile">
+  <Image class="photo" src={image(site.photo)} alt={site.name} width={400} height={400} fit="cover" position="top" loading="eager" />
+  <h1>{site.name}</h1>
+  {site.name_native && <p class="native" lang="zh">{site.name_native}</p>}
+  {site.role && <p class="role">{site.role}</p>}
+  <p class="where">{site.affiliation}</p>
+  <p class="location"><Icon name="map-pin" />{site.location}</p>
+  {site.interests && <ul class="interests">{site.interests.map((i) => <li><Icon name={i.icon} />{i.text}</li>)}</ul>}
+  {buttons.length > 0 && <div class="buttons">{buttons.map((l) => <a href={l.url}>{l.label}</a>)}</div>}
+  <div class="icons">{icons.map((l) => <a href={l.url} aria-label={l.label} title={l.label}><Icon name={l.icon!} />{l.label === 'CV' && 'CV'}</a>)}</div>
+</div>
+
+<style>
+  .location { display:flex; align-items:center; gap:5px; margin-top:6px; color:var(--muted); font-size:14px; }
+  .icons a[aria-label='CV'] { display:flex; gap:4px; width:auto; padding-inline:8px; font-size:14px; font-weight:700; }
+  .profile { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .photo { width: 184px; height: 184px; padding: 6px; border-radius: 50%; background: var(--bg); box-shadow: 0 14px 34px -14px rgb(60 35 100 / 0.55); }
+  h1 { margin-top: 14px; font-size: 36px; line-height: 1.2; }
+  .native { margin-top: 2px; font-size: 17px; }
+  .role { margin-top: 4px; color: var(--tone); font-weight: 700; }
+  .where { margin-top: 6px; color: var(--tone); font-size: 16px; font-weight: 600; line-height: 1.5; text-wrap: balance; }
+  .interests { display: grid; gap: 8px; margin-top: 20px; text-align: left; font-size: 15px; line-height: 1.4; }
+  .interests li { display: flex; align-items: center; gap: 10px; }
+  .interests :global(svg) { width: 17px; height: 17px; color: var(--spark); }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+  .buttons a { padding: 7px 15px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 14px; line-height: 1.4; text-decoration: none; transition: background-color 0.2s; }
+  .buttons a:hover { background: var(--highlight); }
+  .icons { display: flex; gap: 4px; margin-top: 18px; color: var(--tone); }
+  .buttons + .icons { margin-top: 12px; }
+  .icons a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; transition: background-color 0.2s; }
+  .icons a:hover { background: var(--tint); }
+  .icons :global(svg) { width: 21px; height: 21px; }
+</style>

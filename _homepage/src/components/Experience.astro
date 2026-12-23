@@ -1,0 +1,29 @@
+---
+import { experience, inline } from '../lib/content';
+---
+<ol>
+  {experience.map((j) => (
+    <li>
+      <p class="when"><b>{j.time}</b>{j.place && <span>{j.place}</span>}</p>
+      <div>
+        <h3>{j.org}</h3>
+        <p class="title">{j.title}</p>
+        {j.points && <ul class="prose">{j.points.map((p) => <li set:html={inline(p)} />)}</ul>}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol { margin-top: 4px; padding: 0; list-style: none; }
+  ol > li { display: grid; grid-template-columns: 236px 1fr; gap: 26px; padding: 22px 0; }
+  ol > li + li { border-top: 1px solid var(--line); }
+  .when { display: grid; align-content: start; font-size: 15px; color: var(--muted); }
+  .when b { color: var(--spark); }
+  h3 { font-size: 18px; }
+  .title { margin-top: 2px; color: var(--soft); font-size: 15px; }
+  ul { display: grid; gap: 4px; margin-top: 8px; padding-left: 18px; list-style: disc; font-size: 15px; line-height: 1.6; }
+  ul li::marker { color: var(--tint-line); }
+  ul :global(strong) { color: inherit; }
+  @media (max-width: 1000px) { ol > li { grid-template-columns: 1fr; gap: 4px; } }
+</style>

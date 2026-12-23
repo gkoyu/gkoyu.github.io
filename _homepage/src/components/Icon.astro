@@ -1,0 +1,10 @@
+---
+const icons = import.meta.glob<string>('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const { name } = Astro.props as { name: string };
+const raw = icons[`../icons/${name}.svg`];
+if (!raw) throw new Error(`没有名为 “${name}” 的图标，可选：${Object.keys(icons).map((k) => k.slice(9, -4)).join('、')}`);
+const stroke = raw.includes('lucide');
+const inner = raw.replace(/<!--[\s\S]*?-->|<title>[\s\S]*?<\/title>|<\/svg>\s*$/g, '').replace(/^[\s\S]*?<svg[\s\S]*?>/, '');
+const box = /viewBox="([^"]+)"/.exec(raw)?.[1] ?? '0 0 24 24';
+---
+<svg viewBox={box} aria-hidden="true" fill={stroke ? 'none' : 'currentColor'} stroke={stroke ? 'currentColor' : undefined} stroke-width={stroke ? 1.9 : undefined} stroke-linecap="round" stroke-linejoin="round" set:html={inner} />

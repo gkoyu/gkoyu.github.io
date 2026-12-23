@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+---
+<div class="world">
+  <div id="visitor-widget"></div>
+  <div id="local-map">
+    <img src="/world.svg" width="720" height="300" alt="World map marking Yujia’s location in Hong Kong" />
+    <p id="stats-state">Visitor statistics unavailable</p>
+  </div>
+  <div class="caption"><Icon name="map-pin" /> Hong Kong <time id="hk-clock"></time></div>
+</div>
+<script is:inline>
+  (() => {
+    const clock = document.getElementById('hk-clock');
+    const format = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Hong_Kong', hour:'2-digit', minute:'2-digit' });
+    const update = () => clock.textContent = format.format(new Date());
+    update();
+    setInterval(update, 15000);
+    if (location.hostname !== 'gkoyu.github.io') {
+      document.getElementById('stats-state').textContent = 'Visitor statistics offline';
+      return;
+    }
+    const widget = document.getElementById('visitor-widget');
+    const fallback = document.getElementById('local-map');
+    const ready = () => {
+      const map = widget.querySelector('img, canvas, svg, iframe');
+      if (!map || map.clientWidth < 100 || (map.tagName === 'IMG' && !map.naturalWidth)) return;
+      fallback.hidden = true;
+      widget.classList.add('ready');
+      observer.disconnect();
+    };
+    const observer = new MutationObserver(ready);
+    observer.observe(widget, {childList:true, subtree:true});
+    widget.addEventListener('load', ready, true);
+    const script = document.createElement('script');
+    script.id = 'clustrmaps';
+    script.src = 'https://clustrmaps.com/map_v2.js?d=pi-dWFw7Tx_LpxNW0X6PKnARCaDmrnitc57pe-pZQSU&cl=ffffff&w=a';
+    script.onerror = () => observer.disconnect();
+    widget.append(script);
+  })();
+</script>
+<style>
+  .world { max-width: 540px; margin: 18px auto 0; position:relative; }
+  #visitor-widget:not(.ready) { position:absolute; width:100%; visibility:hidden; }
+  #visitor-widget :global(img) { max-width:100%; margin:auto; }
+  #local-map img { width:100%; }
+  p, .caption { text-align:center; font-size:14px; color:var(--muted); }
+  .caption { display:flex; justify-content:center; align-items:center; gap:6px; margin-top:6px; color:var(--tone); font-weight:600; }
+  time { font-variant-numeric:tabular-nums; }
+</style>

@@ -1,0 +1,12 @@
+---
+const { id, title } = Astro.props as { id: string; title?: string };
+---
+<section id={id} aria-label={title ? undefined : 'About'}>
+  {title && <h2>{title}</h2>}
+  <slot />
+</section>
+
+<style>
+  section + section { margin-top: 42px; }
+  h2 { font-size: 30px; }
+</style>

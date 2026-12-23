@@ -1,0 +1,38 @@
+---
+import { Content as About } from '../../content/about.md';
+import Experience from '../components/Experience.astro';
+import News from '../components/News.astro';
+import Paper from '../components/Paper.astro';
+import Profile from '../components/Profile.astro';
+import Section from '../components/Section.astro';
+import Page from '../layouts/Page.astro';
+import { honors, papers, sections, site } from '../lib/content';
+import Visitors from '../components/Visitors.astro';
+---
+<Page>
+  <div class="layout">
+    <aside><Profile /></aside>
+    <main>
+      {sections.map(({ id, title }) => (
+        <Section id={id} title={id === 'about' ? undefined : id === 'honors' ? 'Honors and Awards' : title}>
+          {id === 'about' && <div class="about prose"><About /></div>}
+          {id === 'news' && <News />}
+          {id === 'publications' && papers.map((paper) => <Paper paper={paper} />)}
+          {id === 'experience' && <Experience />}
+          {id === 'honors' && <News news={honors} />}
+        </Section>
+      ))}
+      <Section id="visitors" title="Visitors"><Visitors /></Section>
+      <footer>© {new Date().getFullYear()} {site.name} · <em>Life is a wilderness, not a track.</em></footer>
+    </main>
+  </div>
+</Page>
+
+<style>
+  .layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 64px; max-width: 1128px; margin-inline: auto; padding-inline: 24px; }
+  aside { position: sticky; top: 24px; align-self: start; margin-top: -92px; } /* the photo sits on the edge of the banner */
+  main { padding-top: 40px; }
+  .about { display: grid; gap: 1em; font-size: 17px; line-height: 1.75; }
+  footer { margin-top: 36px; padding-block: 24px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-inline: 20px; } aside { position: relative; top: 0; margin-top: -104px; } main { padding-top: 0; } }
+</style>

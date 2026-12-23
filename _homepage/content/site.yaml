@@ -1,0 +1,30 @@
+sections:
+  about: on
+  news: on
+  publications: on
+  experience: on
+  honors: on
+
+name: Yujia Yu
+affiliation: Hong Kong Baptist University
+location: Hong Kong
+photo: Yujia.jpg
+interests:
+  - { icon: layers, text: Multimodal Learning }
+  - { icon: video, text: Video Understanding }
+  - { icon: eye, text: Computer Vision }
+  - { icon: audio-lines, text: Music Generation }
+  - { icon: scan-line, text: Medical Image Processing }
+
+links:
+  - { label: Email, icon: mail, url: "mailto:jiajiagkoyu@gmail.com" }
+  - { label: GitHub, icon: github, url: "https://github.com/gkoyu" }
+  - { label: ORCID, icon: orcid, url: "https://orcid.org/0000-0002-2851-4340" }
+  - { label: CV, icon: file-text, url: "/files/CV.pdf" }
+
+banner: day.png
+banner_dark: night.png
+accent: "#0c6588"
+highlight: "#21477c"
+description: Yujia Yu works on multimodal learning at Hong Kong Baptist University with Yang Liu and Jiming Liu.
+url: https://gkoyu.github.io

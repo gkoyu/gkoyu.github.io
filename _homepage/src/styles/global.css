@@ -1,0 +1,52 @@
+/* Everything visual starts here. --accent and --highlight come from content/site.yaml. */
+@font-face { font-family:'DM Sans'; src:url('../fonts/dm-sans.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
+@font-face { font-family:'Source Serif 4'; src:url('../fonts/source-serif-4.woff2') format('woff2'); font-weight:200 900; font-display:swap; }
+:root {
+  color-scheme: light dark;
+  --font: "DM Sans", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+
+  --bg: light-dark(#fff, #101926);
+  --fg: light-dark(#253947, #e6edf5);
+  --soft: light-dark(#445b69, #c0d1dc);
+  --muted: light-dark(#556b79, #b2c2cf);
+  --line: light-dark(#dfe8ec, #2e3f52);
+  --card: light-dark(#fff, #172637);
+
+  /* made from the two colours: same hue, own lightness, never stronger than the original */
+  --tone: light-dark(var(--accent), oklch(from var(--accent) 0.79 min(c, 0.1) h));
+  --spark: light-dark(var(--highlight), oklch(from var(--highlight) 0.76 min(c, 0.13) h));
+  --tint: light-dark(oklch(from var(--accent) 0.968 min(c, 0.014) h), oklch(from var(--accent) 0.28 min(c, 0.04) h));
+  --tint-line: light-dark(oklch(from var(--accent) 0.83 min(c, 0.06) h), oklch(from var(--accent) 0.5 min(c, 0.08) h));
+}
+[data-theme='light'] { color-scheme: light; }
+[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 28px; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+svg { flex: none; width: 1em; height: 1em; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { line-height: 1.3; text-wrap: pretty; }
+h1, h2 { font-family:var(--serif); font-weight:650; color:light-dark(#123950, #f1f5fb); }
+:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--tint-line); }
+
+/* links and emphasis inside running text */
+.prose a { color: var(--tone); text-decoration: underline; text-decoration-color: var(--tint-line); text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: color 0.2s; }
+.prose a:hover { color: var(--spark); }
+.prose strong { color: var(--tone); }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: none; color: var(--tone); font-size: 15px; font-weight: 700; line-height: 1.5; text-decoration: none; transition: color 0.2s; }
+.btn:hover { color: var(--spark); }
+.btn svg { width: 15px; height: 15px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

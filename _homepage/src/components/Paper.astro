@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import type { Paper } from '../lib/bib';
+import { image, site } from '../lib/content';
+import Icon from './Icon.astro';
+const { paper: p } = Astro.props as { paper: Paper };
+const x = p.extra;
+const links = [
+  { label: 'Paper', icon: 'file-text', url: p.url },
+  { label: x.pdf_label || 'PDF', icon: 'file-text', url: x.pdf },
+  { label: 'Code', icon: 'github', url: x.code },
+  { label: 'Project', icon: 'link', url: x.project },
+  { label: 'Slides', icon: 'link', url: x.slides },
+  { label: 'Video', icon: 'link', url: x.video },
+].filter((l) => l.url);
+const citable = !p.bibtex.startsWith('@unpublished');
+const figure = x.image ? image(x.image) : undefined;
+const tall = Boolean(figure && figure.height > figure.width); // upright figures get a square frame
+const opens = Boolean(x.abstract || x.summary); // there is something to read in the preview
+const badge = [p.venue, p.year].filter(Boolean).join(' ');
+---
+<article id={p.key}>
+  {opens
+    ? <button class:list={['thumb', { tall }]} type="button" data-open={'preview-' + p.key} aria-label={`Preview: ${p.title}`}>{figure ? <Image src={figure} alt="" widths={[260, 520, 720]} sizes="(max-width: 640px) 90vw, 236px" /> : <span>{x.short ?? p.title}</span>}</button>
+    : <div class:list={['thumb', { tall }]} aria-hidden="true">{figure ? <Image src={figure} alt="" widths={[260, 520, 720]} sizes="(max-width: 640px) 90vw, 236px" /> : <span>{x.short ?? p.title}</span>}</div>}
+  <div class="text">
+    <p class="venue"><b>{badge}</b></p>
+    <h3>{p.title}</h3>
+    <p class="authors">{p.authors.map((a, i) => <>{i > 0 && ', '}{a === site.name ? <strong>{a}</strong> : a}</>)}</p>
+    {(links.length > 0 || opens || citable) && (
+      <div class="actions">
+        {links.map((l) => <a class="btn" href={l.url}><Icon name={l.icon} />{l.label}</a>)}
+        {opens && <button class="btn" type="button" data-open={'preview-' + p.key}><Icon name="text" />Abstract</button>}
+        {citable && <button class="btn" type="button" data-cite={'preview-' + p.key}><Icon name="quote" /><span aria-live="polite">Cite</span></button>}
+      </div>
+    )}
+  </div>
+  {(opens || citable) && (
+    <dialog id={'preview-' + p.key} aria-label={p.title}>
+      <div class="sheet">
+        <button class="close" type="button" aria-label="Close"><Icon name="close" /></button>
+        <p class="venue"><b>{badge}</b></p>
+        <h3>{p.title}</h3>
+        <p class="authors">{p.authors.map((a, i) => <>{i > 0 && ', '}{a === site.name ? <strong>{a}</strong> : a}</>)}</p>
+        {figure && <div class:list={['figure', { tall }]}><Image src={figure} alt={`Figure from ${x.short ?? p.title}`} widths={[720, 1100]} sizes="(max-width: 800px) 90vw, 720px" /></div>}
+        {x.summary && <p class="summary">{x.summary}</p>}
+        {p.tags.length > 0 && <p class="tags">{p.tags.join(' · ')}</p>}
+        {x.abstract && <><h4>Abstract</h4><p>{x.abstract}</p></>}
+        {citable && <><h4>BibTeX</h4><pre tabindex="0">{p.bibtex}</pre></>}
+      </div>
+    </dialog>
+  )}
+</article>
+
+<style>
+  article { display: grid; grid-template-columns: 236px 1fr; gap: 26px; align-items: start; padding: 24px 0; }
+  article + :global(article) { border-top: 1px solid var(--line); }
+
+  /* paper figures are drawn on white, so their frame stays white in dark mode */
+  .thumb { display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 2; padding: 8px; overflow: hidden; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 12px 26px -18px rgb(70 40 120 / 0.5); transition: box-shadow 0.25s, translate 0.25s; }
+  .thumb :global(img) { width: 100%; max-height: 100%; object-fit: contain; }
+  .thumb.tall { aspect-ratio: 1; }
+  .thumb.tall :global(img) { width: auto; max-width: 100%; height: 100%; min-height: 0; }
+  .thumb:has(span) { background: linear-gradient(170deg, #5a4796, #c9719c 62%, #ffb68f); } /* the colours of the dusk banner */
+  .thumb span { color: #fff; font-size: 27px; font-weight: 700; line-height: 1.2; text-align: center; }
+  button.thumb:hover { translate: 0 -3px; box-shadow: 0 0 0 1px var(--tint-line), 0 20px 34px -18px rgb(70 40 120 / 0.6); }
+
+  .venue { display: flex; flex-wrap: wrap; gap: 0 10px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .venue b { color: var(--spark); }
+  h3 { margin-top: 4px; font-size: 18px; line-height: 1.35; }
+  .authors { margin-top: 6px; color: var(--soft); font-size: 15px; line-height: 1.5; }
+  .authors strong { color: var(--fg); }
+  .actions { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; }
+
+  dialog { width: min(800px, 100vw - 24px); max-width: none; max-height: calc(100dvh - 48px); margin: auto; padding: 0; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 18px; background: var(--card); color: var(--fg); box-shadow: 0 40px 90px -20px rgb(20 10 40 / 0.55); }
+  dialog::backdrop { background: rgb(25 18 45 / 0.55); }
+  .sheet { position: relative; padding: 32px clamp(20px, 5vw, 40px) 40px; font-size: 16px; }
+  .sheet .venue { padding-right: 44px; }
+  .sheet h3 { margin-top: 8px; font-size: 22px; }
+  .sheet h4 { margin: 24px 0 6px; color: var(--tone); font-size: 17px; }
+  .figure { margin-top: 20px; padding: 16px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .figure :global(img) { width: 100%; }
+  .figure.tall :global(img) { width: auto; max-height: max(480px, 100dvh - 270px); margin: 0 auto; } /* fits the window without scrolling */
+  .summary { margin-top: 20px; font-size: 18px; line-height: 1.55; }
+  .tags { margin-top: 8px; color: var(--muted); font-size: 15px; }
+  pre { padding: 14px 16px; overflow-x: auto; border-radius: 12px; background: var(--tint); font: 13px/1.6 Consolas, Menlo, monospace; }
+  .close { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--tint); color: var(--tone); }
+  .close :global(svg) { width: 18px; height: 18px; }
+  @media (max-width: 640px) { article { grid-template-columns: 1fr; gap: 14px; } .thumb { aspect-ratio: 16 / 9; } .thumb.tall { aspect-ratio: 4 / 3; } }
+</style>
