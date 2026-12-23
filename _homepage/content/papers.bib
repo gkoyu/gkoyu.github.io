@@ -1,3 +1,12 @@
+@unpublished{activeas,
+  title    = {{ActiveAS}: Unleashing Audio’s Potential in Video Moment Retrieval through Volume-Based Alignment and Active Audio Selection},
+  author   = {Yu, Yujia and Shi, Hongjian and Qu, Bingqing},
+  note     = {Under Review},
+  short    = {ActiveAS},
+  image    = {ActiveAS.png},
+  abstract = {Video Moment Retrieval (VMR) requires the precise temporal localization of video segments corresponding to natural language queries. Existing VMR methods often treat audio as a passive auxiliary input, making it difficult to isolate query-relevant sounds from continuous background noise. In this paper, we address this critical limitation with ActiveAS, a unified framework that actively filters and seamlessly integrates audio to serve as a more precise structural anchor for temporal grounding. Our approach introduces two core innovations. First, a Volume-guided Tri-Modal Interaction (VTI) module geometrically binds video, audio, and text within a shared latent parallelotope, promoting deep, synchronous cross-modal contextualization. Second, a Retrieval-guided Active Audio Selection (RAAS) module acts as a dynamic semantic filter. Utilizing a single-pass feedback loop and an asymmetric training strategy, RAAS leverages initial soft retrieval hypotheses to actively suppress irrelevant noise and isolate key acoustic cues without destabilizing the established visual-textual anchor. Extensive experiments across multiple benchmarks (Charades-STA, ActivityNet Captions, and Charades-AudioMatter) demonstrate that ActiveAS significantly mitigates boundary over-extension and establishes new state-of-the-art localization performance, showing that actively refined audio is vital for resolving temporally ambiguous multimodal events.}
+}
+
 @article{yu2026momentmamba,
   title    = {{MomentMamba}: Efficient collaborative state space modeling for joint video moment retrieval and highlight detection},
   author   = {Yu, Yujia and Shi, Hongjian and Qu, Bingqing},
